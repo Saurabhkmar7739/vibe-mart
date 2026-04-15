@@ -1,5 +1,5 @@
 import { useEffect, useState, useContext } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom"; // ✅ added Link
 import axios from "axios";
 import { FiStar, FiTruck, FiShield } from "react-icons/fi";
 import { CartContext } from "../Context/CartContext";
@@ -56,7 +56,8 @@ export default function Home() {
 
   const getProductImage = (product) => {
     return (
-      product.image || customImages[product.name] ||
+      product.image ||
+      customImages[product.name] ||
       "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80"
     );
   };
@@ -75,19 +76,17 @@ export default function Home() {
 
   return (
     <main className="home-container">
-      {/* Banner Carousel */}
       <Banner />
-
-      {/* Categories Section */}
       <Categories />
 
-      {/* Best Deals Section */}
       <section className="best-deals-section">
         <div className="section-header">
           <h2 className="section-title">Best Deals for You</h2>
-          <a href="#" className="see-all-link">
+
+          {/* ✅ FIXED HERE */}
+          <Link to="/products" className="see-all-link">
             See All
-          </a>
+          </Link>
         </div>
 
         {message && <div className="status-message">{message}</div>}
@@ -118,7 +117,12 @@ export default function Home() {
                     {Array(5)
                       .fill(0)
                       .map((_, i) => (
-                        <FiStar key={i} size={14} fill="#FFB800" stroke="#FFB800" />
+                        <FiStar
+                          key={i}
+                          size={14}
+                          fill="#FFB800"
+                          stroke="#FFB800"
+                        />
                       ))}
                   </div>
                   <span className="rating-text">(2.4K)</span>
@@ -126,7 +130,9 @@ export default function Home() {
 
                 <div className="product-pricing">
                   <span className="product-price">₹{p.price}</span>
-                  <span className="product-original-price">₹{Math.round(p.price * 1.25)}</span>
+                  <span className="product-original-price">
+                    ₹{Math.round(p.price * 1.25)}
+                  </span>
                 </div>
 
                 <div className="delivery-info">
@@ -144,15 +150,23 @@ export default function Home() {
                     type="number"
                     min="1"
                     value={quantities[p._id] || 1}
-                    onChange={(e) => handleQuantityChange(p._id, e.target.value)}
+                    onChange={(e) =>
+                      handleQuantityChange(p._id, e.target.value)
+                    }
                   />
                 </div>
 
                 <div className="button-group">
-                  <button className="button-add-cart" onClick={() => handleAddToCart(p)}>
+                  <button
+                    className="button-add-cart"
+                    onClick={() => handleAddToCart(p)}
+                  >
                     Add to Cart
                   </button>
-                  <button className="button-buy-now" onClick={() => handleBuyNow(p)}>
+                  <button
+                    className="button-buy-now"
+                    onClick={() => handleBuyNow(p)}
+                  >
                     Buy Now
                   </button>
                 </div>
@@ -162,7 +176,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Trust Section */}
       <section className="trust-section">
         <div className="trust-item">
           <FiTruck size={32} />
@@ -171,6 +184,7 @@ export default function Home() {
             <p>On orders above ₹500</p>
           </div>
         </div>
+
         <div className="trust-item">
           <FiShield size={32} />
           <div>
@@ -178,73 +192,12 @@ export default function Home() {
             <p>100% protected transactions</p>
           </div>
         </div>
+
         <div className="trust-item">
           <FiShield size={32} />
           <div>
             <h4>Money Back Guarantee</h4>
             <p>30 days return policy</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="footer-info-section">
-        <div className="footer-info-columns">
-          <div className="footer-column">
-            <h4>ABOUT</h4>
-            <ul>
-              <li>Contact Us</li>
-              <li>About Us</li>
-              <li>Careers</li>
-              <li>Stories</li>
-              <li>Press</li>
-            </ul>
-          </div>
-
-          <div className="footer-column">
-            <h4>GROUP COMPANIES</h4>
-            <ul>
-              <li>VibeCart</li>
-              <li>QuickShip</li>
-              <li>ShopEasy</li>
-            </ul>
-          </div>
-
-          <div className="footer-column">
-            <h4>HELP</h4>
-            <ul>
-              <li>Payments</li>
-              <li>Shipping</li>
-              <li>Returns</li>
-              <li>FAQ</li>
-            </ul>
-          </div>
-
-          <div className="footer-column">
-            <h4>CONSUMER POLICY</h4>
-            <ul>
-              <li>Cancellation & Returns</li>
-              <li>Terms of Use</li>
-              <li>Security</li>
-              <li>Privacy</li>
-            </ul>
-          </div>
-
-          <div className="footer-column footer-contact">
-            <h4>Mail Us:</h4>
-            <p>
-              VibeCart Internet Private Limited,<br />
-              123 Commerce Street, Floor 7,<br />
-              City Center, Mumbai, 400001<br />
-              India
-            </p>
-            <h4>Registered Office Address:</h4>
-            <p>
-              VibeCart Internet Private Limited,<br />
-              123 Commerce Street, Floor 7,<br />
-              City Center, Mumbai, 400001<br />
-              CIN: U12345MH2026PTC000001<br />
-              Telephone: 022-12345678
-            </p>
           </div>
         </div>
       </section>
